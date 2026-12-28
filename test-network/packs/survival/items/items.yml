@@ -1,0 +1,5 @@
+items:
+  survival_coin:
+    material: PAPER
+    name: "<gold>Survival coin"
+    model: item/survival_coin

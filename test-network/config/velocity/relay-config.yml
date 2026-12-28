@@ -1,0 +1,30 @@
+# Packsmith Relay configuration.
+# Relay runs standalone: it needs no database, no Redis and no Packsmith Engine on the backends.
+
+# Message language: en_US or de_DE. Files can be edited in the "messages" folder.
+language: de_DE
+
+resourcepack:
+  # Deny a backend's pack request when the identical pack (same id and SHA-1) is already
+  # downloading for the player. Velocity itself already skips packs that are fully applied
+  # and answers the backend with real status messages, so those requests are always forwarded.
+  # Note: a denied request makes Velocity answer the backend with DECLINED.
+  deduplication: true
+
+  # Forward a request when a known pack id is announced again with a different SHA-1.
+  # If false, the first version is kept and the new request is denied.
+  reload-on-hash-change: true
+
+  # Backend server names (as in velocity.toml) whose requests are never denied.
+  excluded-servers: []
+
+  layers:
+    # After a server switch, remove packs that were requested by earlier servers but not by
+    # the new one. Only packs announced by backends are managed; packs sent by other
+    # plugins or by the proxy are never touched.
+    remove-unused: true
+    # How long the new server has to request its packs before unused ones are removed.
+    grace-period-ms: 5000
+
+# Log every decision at info level.
+debug: false

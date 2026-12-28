@@ -1,0 +1,10 @@
+# Packsmith Engine on the "test" backend: its own pack only, no shared base layer.
+config-version: 2
+language: de_DE
+resource-pack:
+  id: test
+  hosting:
+    mode: builtin
+    bind-address: 0.0.0.0
+    port: 8080
+    public-url: "http://localhost:8083"

@@ -1,0 +1,5 @@
+items:
+  badge:
+    material: PAPER
+    name: "<gold>Shared network badge"
+    model: item/badge

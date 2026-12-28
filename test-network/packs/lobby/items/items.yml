@@ -1,0 +1,5 @@
+items:
+  lobby_pass:
+    material: PAPER
+    name: "<gold>Lobby Pass"
+    model: item/lobby_pass

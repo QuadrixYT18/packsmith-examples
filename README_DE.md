@@ -12,6 +12,7 @@ Die vollständige Referenz (Content-Typen, Befehle, API) steht in der Packsmith-
 | [`content-packs/gui-menus`](content-packs/gui-menus) | Zwei grafische Menüs mit der GUI-Engine: Spielmodus-Navigator und Cosmetics (deutsche Texte) |
 | [`content-packs/api-plugin-demo`](content-packs/api-plugin-demo) | Bilder (Glyphen) und ein Item für das Beispiel-Plugin |
 | [`api-plugin`](api-plugin) | `PacksmithApiExample`: ein kleines Kotlin-Plugin, das über die Packsmith-API ein Menü registriert und native Paper-Dialoge öffnet |
+| [`test-network`](test-network) | Lokales Docker-Netzwerk (Velocity-Proxy und drei Paper-Backends) zum Ausprobieren von Packs und des Packsmith Relay; braucht die Packsmith-Jars |
 
 Alle Texturen sind eigene Pixelgrafik, die für diese Beispiele angelegt wurde.
 

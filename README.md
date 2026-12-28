@@ -11,6 +11,7 @@ For the full reference (content types, commands, API) see the Packsmith document
 | [`content-packs/example`](content-packs/example) | Ruby set: items, sword and armor with worn layers, food, block, pillar, chair (furniture), golem entity with model and animations, summoner item, recipes, HUD with heart glyphs, a menu, equipment set, sound, world generation |
 | [`content-packs/gui-menus`](content-packs/gui-menus) | Two graphical menus built with the GUI engine: game mode navigator and cosmetics (German texts) |
 | [`content-packs/api-plugin-demo`](content-packs/api-plugin-demo) | Pictures (glyphs) and one item for the example plugin |
+| [`test-network`](test-network) | Local Docker network (Velocity proxy and three Paper backends) for trying packs and the Packsmith Relay; needs the Packsmith jars |
 | [`api-plugin`](api-plugin) | `PacksmithApiExample`: a small Kotlin plugin that registers a menu through the Packsmith API and opens native Paper dialogs |
 
 All textures are original pixel art made for these examples.

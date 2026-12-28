@@ -1,0 +1,5 @@
+blocks:
+  lobby_lamp:
+    texture: block/lobby_lamp
+    item:
+      name: "<yellow>Lobby Lamp"

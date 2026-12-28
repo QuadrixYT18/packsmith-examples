@@ -1,0 +1,13 @@
+# Packsmith Engine on the "lobby" backend: shared base layer plus the lobby pack.
+config-version: 2
+language: de_DE
+resource-pack:
+  id: lobby
+  layers:
+    - id: network-base
+      packs: [base]
+  hosting:
+    mode: builtin
+    bind-address: 0.0.0.0
+    port: 8080
+    public-url: "http://localhost:8081"

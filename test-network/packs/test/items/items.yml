@@ -1,0 +1,5 @@
+items:
+  test_token:
+    material: PAPER
+    name: "<gold>Test token"
+    model: item/test_token

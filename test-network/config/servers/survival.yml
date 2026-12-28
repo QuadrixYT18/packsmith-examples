@@ -1,0 +1,13 @@
+# Packsmith Engine on the "survival" backend: shared base layer plus the survival pack.
+config-version: 2
+language: de_DE
+resource-pack:
+  id: survival
+  layers:
+    - id: network-base
+      packs: [base]
+  hosting:
+    mode: builtin
+    bind-address: 0.0.0.0
+    port: 8080
+    public-url: "http://localhost:8082"

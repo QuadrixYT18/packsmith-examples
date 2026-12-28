@@ -1,0 +1,101 @@
+# Local Packsmith test network: one Velocity proxy (Packsmith Relay) and three Paper backends (Packsmith Engine).
+#
+#   ./prepare.sh          (Windows without bash: .\prepare.ps1) puts the jars, the forwarding secret and the server configs in place
+#   docker compose up
+#
+# The itzg images copy /config and /plugins into the server directory on start, which is why configs and
+# content packs are mounted below /config.
+# Every server directory is a normal folder on the host under runtime/<server>/data (worlds included; delete the
+# folder for a fresh server).
+# COPY_CONFIG_DEST=/data makes the /config mounts land in the server directory instead of /data/config.
+# Override tags and versions in .env if needed, then run ./smoke.sh.
+x-backend: &backend
+  image: itzg/minecraft-server:${MC_IMAGE_TAG:-java25}
+  restart: "no"
+  environment: &backend-env
+    EULA: "${MINECRAFT_EULA:?set MINECRAFT_EULA=TRUE in .env after reading https://aka.ms/MinecraftEULA}"
+    TYPE: PAPER
+    VERSION: "${MC_VERSION:-26.3}"
+    ONLINE_MODE: "FALSE"
+    MEMORY: 1G
+    SYNC_SKIP_NEWER_IN_DESTINATION: "false"
+    COPY_CONFIG_DEST: /data
+    SPAWN_PROTECTION: "0"
+  # Three servers building their packs at once need more than the image's default start window (about 160 s).
+  healthcheck:
+    test: ["CMD-SHELL", "mc-health"]
+    start_period: 600s
+    interval: 10s
+    timeout: 10s
+    retries: 30
+  networks: [packsmith]
+
+services:
+  velocity:
+    image: itzg/mc-proxy:${PROXY_IMAGE_TAG:-java25}
+    environment:
+      TYPE: VELOCITY
+      EULA: "${MINECRAFT_EULA:?set MINECRAFT_EULA=TRUE in .env}"
+      MEMORY: 512M
+    ports:
+      - "127.0.0.1:25577:25577"
+    volumes:
+      - ./runtime/velocity:/server
+      - ./config/velocity/velocity.toml:/config/velocity.toml:ro
+    networks: [packsmith]
+    depends_on:
+      lobby: { condition: service_healthy }
+      survival: { condition: service_healthy }
+      test: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "mc-monitor status --host localhost --port 25577 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 60s
+
+  lobby:
+    <<: *backend
+    volumes:
+      - ./runtime/lobby/data:/data
+      # Packsmith plus the API example plugin (prepare fills it); survival and test use ./runtime/plugins with Packsmith only.
+      - ./runtime/lobby-plugins:/plugins:ro
+      - ./runtime/lobby/paper-global.yml:/config/config/paper-global.yml:ro
+      - ./config/servers/lobby.yml:/config/plugins/Packsmith/config.yml:ro
+      - ./packs/base:/config/plugins/Packsmith/packs/base:ro
+      - ./packs/lobby:/config/plugins/Packsmith/packs/lobby:ro
+      # Example content for trying things out: block, entity, furniture, items (example) and two menus (gui-menus).
+      - ../content-packs/example:/config/plugins/Packsmith/packs/example:ro
+      - ../content-packs/gui-menus:/config/plugins/Packsmith/packs/gui-menus:ro
+      # Pictures for the dialogs of the example plugin (/apiexample welcome, /apiexample settings).
+      - ../content-packs/api-plugin-demo:/config/plugins/Packsmith/packs/api-plugin-demo:ro
+      # Three optional slots for your own packs (not part of this repository). prepare creates the folders; a slot without
+      # pack.yml is skipped (Packsmith logs 'no pack.yml, directory skipped'). See README.md.
+      - ./extra-packs/1:/config/plugins/Packsmith/packs/extra-1:ro
+      - ./extra-packs/2:/config/plugins/Packsmith/packs/extra-2:ro
+      - ./extra-packs/3:/config/plugins/Packsmith/packs/extra-3:ro
+    ports: ["127.0.0.1:8081:8080"]
+
+  survival:
+    <<: *backend
+    volumes:
+      - ./runtime/survival/data:/data
+      - ./runtime/plugins:/plugins:ro
+      - ./runtime/survival/paper-global.yml:/config/config/paper-global.yml:ro
+      - ./config/servers/survival.yml:/config/plugins/Packsmith/config.yml:ro
+      - ./packs/base:/config/plugins/Packsmith/packs/base:ro
+      - ./packs/survival:/config/plugins/Packsmith/packs/survival:ro
+    ports: ["127.0.0.1:8082:8080"]
+
+  test:
+    <<: *backend
+    volumes:
+      - ./runtime/test/data:/data
+      - ./runtime/plugins:/plugins:ro
+      - ./runtime/test/paper-global.yml:/config/config/paper-global.yml:ro
+      - ./config/servers/test.yml:/config/plugins/Packsmith/config.yml:ro
+      - ./packs/test:/config/plugins/Packsmith/packs/test:ro
+    ports: ["127.0.0.1:8083:8080"]
+
+networks:
+  packsmith: {}

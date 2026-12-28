@@ -1,0 +1,23 @@
+# Velocity configuration for the local Packsmith test network.
+# online-mode is OFF so the network can be tried without account checks. This is only acceptable because
+# docker-compose binds the proxy to 127.0.0.1; never expose this configuration to a network.
+config-version = "2.7"
+bind = "0.0.0.0:25577"
+motd = "<gold>Packsmith test network"
+show-max-players = 20
+online-mode = false
+force-key-authentication = false
+player-info-forwarding-mode = "modern"
+forwarding-secret-file = "forwarding.secret"
+
+[servers]
+lobby = "lobby:25565"
+survival = "survival:25565"
+test = "test:25565"
+try = ["lobby"]
+
+[forced-hosts]
+
+[advanced]
+compression-threshold = 256
+login-ratelimit = 3000
