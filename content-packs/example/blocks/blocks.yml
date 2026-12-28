@@ -1,0 +1,25 @@
+# Custom blocks. Each block also defines the item that places it (the "item" section accepts every
+# item key; material defaults to PAPER and the item model to the block model).
+# If no model file exists, a cube is generated from textures/block/<id>.png ("texture") or from
+# "textures" (top, bottom, side).
+blocks:
+  ruby_block:
+    texture: block/ruby_block
+    # Hardness in vanilla units (stone 1.5, obsidian 50, -1 unbreakable). With requires-tool the block only
+    # drops when mined with this tool kind at this tier or better.
+    mining: {hardness: 3, tool: pickaxe, tier: iron}
+    drops:
+      - item: example:ruby
+        amount: 9
+    item:
+      name: "<red>Block of Ruby"
+  ruby_pillar:
+    # axis: oriented along the clicked face like a log; facing4/facing6 also exist. Each orientation uses one
+    # carrier state (3 for axis), so rotation spends capacity.
+    rotation: axis
+    textures:
+      top: block/ruby_pillar_top
+      bottom: block/ruby_pillar_top
+      side: block/ruby_pillar_side
+    item:
+      name: "<red>Ruby Pillar"

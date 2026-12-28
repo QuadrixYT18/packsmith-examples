@@ -1,0 +1,7 @@
+# The mascot as an item: dialogs can show an item next to a text (DialogBody.item), which is how the welcome dialog places
+# a picture to the left of the paragraph.
+items:
+  allay_helper:
+    material: PAPER
+    name: "<aqua>Helper"
+    model: item/allay_helper

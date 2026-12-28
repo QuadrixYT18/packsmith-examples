@@ -1,0 +1,8 @@
+# "files" are sound files relative to assets/<namespace>/sounds/ (without .ogg); a namespaced entry
+# such as minecraft:random/orb points to a vanilla file. Replace it with your own .ogg files.
+sounds:
+  ruby_hit:
+    category: player
+    files: ["minecraft:random/orb"]
+    volume: 0.8
+    pitch: 1.2

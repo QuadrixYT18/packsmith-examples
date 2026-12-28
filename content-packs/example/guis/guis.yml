@@ -1,0 +1,23 @@
+# Menus. Opening needs packsmith.gui.<namespace>.<id>.open unless require-permission is false.
+guis:
+  shop:
+    title: "<dark_gray>Ruby shop"
+    rows: 3
+    filler:
+      item: minecraft:gray_stained_glass_pane
+      name: " "
+    buttons:
+      - slot: 11
+        item: example:ruby
+        name: "<red>Ruby"
+        lore:
+          - "<gray>Click for a free ruby."
+        behaviours:
+          - type: give_item
+            trigger: click
+            item: example:ruby
+            amount: 1
+      - slot: 15
+        item: minecraft:barrier
+        name: "<red>Close"
+        close: true

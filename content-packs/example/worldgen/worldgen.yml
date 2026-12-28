@@ -1,0 +1,25 @@
+# Features generate when a chunk is created and stay inside that chunk. The result depends only on the world seed,
+# the chunk position and the feature id. Enable/disable and retroactive generation: worldgen in config.yml.
+ores:
+  ruby_deposit:
+    block: ruby_block          # a custom block of this pack
+    replace: [deepslate]       # vanilla blocks it may replace (default: stone, deepslate)
+    environments: [normal]     # optional: normal, nether, the_end; also worlds: [...] and biomes: [...]
+    min-y: -48
+    max-y: -8
+    size: 5                    # up to 5 blocks per deposit
+    attempts: 2                # tries per chunk
+    chance: 0.15               # each try succeeds with 15 %
+    retroactive: false
+
+structures:
+  ruby_shrine:
+    palette: {"#": stone_bricks, R: "example:ruby_block", ".": air}
+    layers:
+      - ["###", "###", "###"]
+      - ["#.#", ".R.", "#.#"]
+      - ["...", "...", "..."]
+    chance: 0.004              # per chunk
+    surface: true              # on the surface (normal world only); false: min-y/max-y underground
+    sink: 0
+    environments: [normal]

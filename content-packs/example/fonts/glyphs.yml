@@ -1,0 +1,11 @@
+# Glyphs get stable private-use code points. "emoji" enables the chat shortcode.
+glyphs:
+  heart:
+    texture: font/heart.png
+    ascent: 8
+    height: 9
+    emoji: ":heart:"
+  heart_empty:
+    texture: font/heart_empty.png
+    ascent: 8
+    height: 9

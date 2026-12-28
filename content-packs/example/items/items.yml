@@ -1,0 +1,109 @@
+# Item definitions. Values for attack_damage / attack_speed are the totals shown in the tooltip.
+items:
+  ruby:
+    material: PAPER
+    name: "<red>Ruby"
+    model: item/ruby
+    lore:
+      - "<gray>A polished gemstone."
+  ruby_sword:
+    material: DIAMOND_SWORD
+    name: "<red>Ruby Sword"
+    model: item/ruby_sword
+    lore:
+      - "<gray>Forged from rubies."
+    attributes:
+      attack_damage: 12.0
+      attack_speed: 1.6
+    durability:
+      max: 2500
+    enchantments:
+      sharpness: 3
+    version: 1
+    behaviours:
+      - type: play_sound
+        trigger: attack
+        sound: example:ruby_hit
+      - type: message
+        trigger: interact
+        cooldown: 2
+        text: "<red>The ruby glows."
+        conditions:
+          - {type: sneaking, negate: true}
+        then:
+          - {type: set_state, key: glow, value: "%trigger%"}
+          - type: message
+            delay: 1
+            text: "<gray>Glow state: <white>%state:glow%"
+            conditions:
+              - {type: weather, weather: clear}
+  ruby_apple:
+    material: APPLE
+    name: "<red>Ruby Apple"
+    model: item/ruby_apple
+    max-stack-size: 16
+    glint: true
+    food:
+      nutrition: 6
+      saturation: 8.0
+      can-always-eat: true
+    consumable:
+      seconds: 1.2
+    behaviours:
+      - type: apply_effect
+        trigger: consume
+        effect: regeneration
+        seconds: 8
+        amplifier: 1
+  ruby_helmet:
+    material: DIAMOND_HELMET
+    name: "<red>Ruby Helmet"
+    model: item/ruby_helmet
+    durability:
+      max: 400
+    equippable:
+      slot: head
+      asset: ruby
+    attributes:
+      armor:
+        amount: 3.0
+        slot: head
+  ruby_chestplate:
+    material: DIAMOND_CHESTPLATE
+    name: "<red>Ruby Chestplate"
+    model: item/ruby_chestplate
+    durability:
+      max: 560
+    equippable:
+      slot: chest
+      asset: ruby
+      equip-sound: item.armor.equip_diamond
+    attributes:
+      armor:
+        amount: 8.0
+        slot: chest
+    # Custom repair: one unit restores 25% of the durability in an anvil. Vanilla diamonds no longer repair it.
+    repair:
+      items: [example:ruby]
+      percent: 25
+  # A spawner item: right-clicking a block spawns the custom entity example:ruby_golem on the clicked face and
+  # consumes one item. spawn_entity (at: target_block) stops the chain when nothing could be spawned, so the item is
+  # only used up on success; nothing happens when the use is denied (protection) or no block was clicked.
+  golem_summoner:
+    material: PAPER
+    name: "<red>Rubin-Golem-Beschwörer"
+    model: item/golem_summoner
+    lore:
+      - "<gray>Rechtsklick auf einen Block,"
+      - "<gray>um einen Rubin-Golem zu rufen."
+    max-stack-size: 16
+    behaviours:
+      - type: spawn_entity
+        trigger: interact
+        entity: example:ruby_golem
+        at: target_block
+        cooldown: 1
+        then:
+          - {type: consume_item}
+          - {type: play_sound, sound: "minecraft:entity.iron_golem.repair", volume: 1.0, pitch: 0.8}
+          - {type: message, text: "<red>Der Rubin-Golem erwacht."}

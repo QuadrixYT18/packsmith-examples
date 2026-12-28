@@ -1,0 +1,167 @@
+# Game mode navigator: a 3x2 grid of graphic cards, a detail view and a help view (see the Packsmith GUI engine documentation).
+# Generated together with its textures by the deterministic script described in the Packsmith GUI engine documentation; edit freely.
+guis:
+  navigator:
+    title: "Navigator"
+    rows: 6
+    require-permission: false
+    scene:
+      # Defaults of the variables; a player's saved values and state providers win over them.
+      vars:
+        count: "6"
+        game: arena
+        last_mode: ""
+        name_arena: Arena
+        kind_arena: "Alle gegen alle"
+        desc1_arena: "Letzter Kämpfer"
+        desc2_arena: gewinnt.
+        players_arena: "2-16 Spieler"
+        locked_arena: "false"
+        pinned_arena: "false"
+        name_duel: Duell
+        kind_duel: "Eins gegen eins"
+        desc1_duel: "Ein Gegner,"
+        desc2_duel: "drei Runden."
+        players_duel: "2 Spieler"
+        locked_duel: "false"
+        pinned_duel: "false"
+        name_capture: Flagge
+        kind_capture: "Teamziel"
+        desc1_capture: "Stiehl die Flagge"
+        desc2_capture: "und bring sie heim."
+        players_capture: "4-16 Spieler"
+        locked_capture: "false"
+        pinned_capture: "false"
+        name_parkour: Lauf
+        kind_parkour: "Gegen die Uhr"
+        desc1_parkour: "Renne über"
+        desc2_parkour: "schwebende Bahnen."
+        players_parkour: "1-8 Spieler"
+        locked_parkour: "false"
+        pinned_parkour: "false"
+        name_skyfall: Skyfall
+        kind_skyfall: Überleben
+        desc1_skyfall: "Das letzte Team auf"
+        desc2_skyfall: "den Inseln siegt."
+        players_skyfall: "4-12 Spieler"
+        locked_skyfall: "false"
+        pinned_skyfall: "false"
+        name_maze: Irrweg
+        kind_maze: Demnächst
+        desc1_maze: "Ein Heckenlabyrinth"
+        desc2_maze: "mit Geheimnis."
+        players_maze: "2-8 Spieler"
+        locked_maze: "true"
+        pinned_maze: "false"
+      persist: [last_mode, "pinned_*"]
+      images:
+        bg: {texture: "gui/navigator/bg.png", width: 176, height: 222}
+        bg_plain: {texture: "gui/navigator/bg_plain.png", width: 176, height: 222}
+        bg_help: {texture: "gui/navigator/bg_help.png", width: 176, height: 222}
+        banner_arena: {texture: "gui/navigator/banner_arena.png", width: 48, height: 22}
+        banner_duel: {texture: "gui/navigator/banner_duel.png", width: 48, height: 22}
+        banner_capture: {texture: "gui/navigator/banner_capture.png", width: 48, height: 22}
+        banner_parkour: {texture: "gui/navigator/banner_parkour.png", width: 48, height: 22}
+        banner_skyfall: {texture: "gui/navigator/banner_skyfall.png", width: 48, height: 22}
+        banner_maze: {texture: "gui/navigator/banner_maze.png", width: 48, height: 22}
+        card_on: {texture: "gui/navigator/card_on.png", width: 52, height: 34}
+        card_lock: {texture: "gui/navigator/card_lock.png", width: 52, height: 34}
+        btn_dark: {texture: "gui/navigator/btn_dark.png", width: 52, height: 16}
+        btn_gold: {texture: "gui/navigator/btn_gold.png", width: 52, height: 16}
+      start: main
+      views:
+        main:
+          elements:
+          - {type: image, image: bg, x: 0, y: 0}
+          - {type: text, text: "Spielmodi", x: 12, y: 6, color: "#E9A23B", bold: true}
+          - {type: text, text: "%count% Modi", x: 100, y: 6, width: 68, align: right, color: "#8B93A1"}
+          - {type: image, image: banner_arena, x: 10, y: 20}
+          - {type: text, text: "%name_arena%", x: 12, y: 44, color: "#FFFFFF", max-width: 38}
+          - {type: text, text: ">", x: 48, y: 44, width: 8, align: right, color: "#E9A23B", bold: true}
+          - {type: image, image: card_on, x: 8, y: 18, when: ["last_mode=arena"]}
+          - {type: image, image: card_lock, x: 8, y: 18, when: [locked_arena]}
+          - {type: region, id: arena, area: {x: 8, y: 18, width: 52, height: 34}, name: "<gold>%name_arena%", lore: ["<gray>%kind_arena%", "<dark_gray>%players_arena%", "", "<yellow>Klicken für Details"], states: [{when: ["last_mode=arena"], lore: ["<gray>%kind_arena%", "<dark_gray>%players_arena%", "", "<green>Zuletzt gespielt", "<yellow>Klicken für Details"]}], when: ["!locked_arena"], set: {game: arena}, go-to: detail}
+          - {type: region, id: arena_locked, area: {x: 8, y: 18, width: 52, height: 34}, name: "<gray>%name_arena%", lore: ["<red>Demnächst"], when: [locked_arena], behaviours: [{type: message, trigger: click, text: "<gray>%var:game% ist noch nicht verfügbar."}]}
+          - {type: image, image: banner_duel, x: 64, y: 20}
+          - {type: text, text: "%name_duel%", x: 66, y: 44, color: "#FFFFFF", max-width: 38}
+          - {type: text, text: ">", x: 102, y: 44, width: 8, align: right, color: "#E9A23B", bold: true}
+          - {type: image, image: card_on, x: 62, y: 18, when: ["last_mode=duel"]}
+          - {type: image, image: card_lock, x: 62, y: 18, when: [locked_duel]}
+          - {type: region, id: duel, area: {x: 62, y: 18, width: 52, height: 34}, name: "<gold>%name_duel%", lore: ["<gray>%kind_duel%", "<dark_gray>%players_duel%", "", "<yellow>Klicken für Details"], states: [{when: ["last_mode=duel"], lore: ["<gray>%kind_duel%", "<dark_gray>%players_duel%", "", "<green>Zuletzt gespielt", "<yellow>Klicken für Details"]}], when: ["!locked_duel"], set: {game: duel}, go-to: detail}
+          - {type: region, id: duel_locked, area: {x: 62, y: 18, width: 52, height: 34}, name: "<gray>%name_duel%", lore: ["<red>Demnächst"], when: [locked_duel], behaviours: [{type: message, trigger: click, text: "<gray>%var:game% ist noch nicht verfügbar."}]}
+          - {type: image, image: banner_capture, x: 118, y: 20}
+          - {type: text, text: "%name_capture%", x: 120, y: 44, color: "#FFFFFF", max-width: 38}
+          - {type: text, text: ">", x: 156, y: 44, width: 8, align: right, color: "#E9A23B", bold: true}
+          - {type: image, image: card_on, x: 116, y: 18, when: ["last_mode=capture"]}
+          - {type: image, image: card_lock, x: 116, y: 18, when: [locked_capture]}
+          - {type: region, id: capture, area: {x: 116, y: 18, width: 52, height: 34}, name: "<gold>%name_capture%", lore: ["<gray>%kind_capture%", "<dark_gray>%players_capture%", "", "<yellow>Klicken für Details"], states: [{when: ["last_mode=capture"], lore: ["<gray>%kind_capture%", "<dark_gray>%players_capture%", "", "<green>Zuletzt gespielt", "<yellow>Klicken für Details"]}], when: ["!locked_capture"], set: {game: capture}, go-to: detail}
+          - {type: region, id: capture_locked, area: {x: 116, y: 18, width: 52, height: 34}, name: "<gray>%name_capture%", lore: ["<red>Demnächst"], when: [locked_capture], behaviours: [{type: message, trigger: click, text: "<gray>%var:game% ist noch nicht verfügbar."}]}
+          - {type: image, image: banner_parkour, x: 10, y: 56}
+          - {type: text, text: "%name_parkour%", x: 12, y: 80, color: "#FFFFFF", max-width: 38}
+          - {type: text, text: ">", x: 48, y: 80, width: 8, align: right, color: "#E9A23B", bold: true}
+          - {type: image, image: card_on, x: 8, y: 54, when: ["last_mode=parkour"]}
+          - {type: image, image: card_lock, x: 8, y: 54, when: [locked_parkour]}
+          - {type: region, id: parkour, area: {x: 8, y: 54, width: 52, height: 34}, name: "<gold>%name_parkour%", lore: ["<gray>%kind_parkour%", "<dark_gray>%players_parkour%", "", "<yellow>Klicken für Details"], states: [{when: ["last_mode=parkour"], lore: ["<gray>%kind_parkour%", "<dark_gray>%players_parkour%", "", "<green>Zuletzt gespielt", "<yellow>Klicken für Details"]}], when: ["!locked_parkour"], set: {game: parkour}, go-to: detail}
+          - {type: region, id: parkour_locked, area: {x: 8, y: 54, width: 52, height: 34}, name: "<gray>%name_parkour%", lore: ["<red>Demnächst"], when: [locked_parkour], behaviours: [{type: message, trigger: click, text: "<gray>%var:game% ist noch nicht verfügbar."}]}
+          - {type: image, image: banner_skyfall, x: 64, y: 56}
+          - {type: text, text: "%name_skyfall%", x: 66, y: 80, color: "#FFFFFF", max-width: 38}
+          - {type: text, text: ">", x: 102, y: 80, width: 8, align: right, color: "#E9A23B", bold: true}
+          - {type: image, image: card_on, x: 62, y: 54, when: ["last_mode=skyfall"]}
+          - {type: image, image: card_lock, x: 62, y: 54, when: [locked_skyfall]}
+          - {type: region, id: skyfall, area: {x: 62, y: 54, width: 52, height: 34}, name: "<gold>%name_skyfall%", lore: ["<gray>%kind_skyfall%", "<dark_gray>%players_skyfall%", "", "<yellow>Klicken für Details"], states: [{when: ["last_mode=skyfall"], lore: ["<gray>%kind_skyfall%", "<dark_gray>%players_skyfall%", "", "<green>Zuletzt gespielt", "<yellow>Klicken für Details"]}], when: ["!locked_skyfall"], set: {game: skyfall}, go-to: detail}
+          - {type: region, id: skyfall_locked, area: {x: 62, y: 54, width: 52, height: 34}, name: "<gray>%name_skyfall%", lore: ["<red>Demnächst"], when: [locked_skyfall], behaviours: [{type: message, trigger: click, text: "<gray>%var:game% ist noch nicht verfügbar."}]}
+          - {type: image, image: banner_maze, x: 118, y: 56}
+          - {type: text, text: "%name_maze%", x: 120, y: 80, color: "#FFFFFF", max-width: 38}
+          - {type: text, text: ">", x: 156, y: 80, width: 8, align: right, color: "#E9A23B", bold: true}
+          - {type: image, image: card_on, x: 116, y: 54, when: ["last_mode=maze"]}
+          - {type: image, image: card_lock, x: 116, y: 54, when: [locked_maze]}
+          - {type: region, id: maze, area: {x: 116, y: 54, width: 52, height: 34}, name: "<gold>%name_maze%", lore: ["<gray>%kind_maze%", "<dark_gray>%players_maze%", "", "<yellow>Klicken für Details"], states: [{when: ["last_mode=maze"], lore: ["<gray>%kind_maze%", "<dark_gray>%players_maze%", "", "<green>Zuletzt gespielt", "<yellow>Klicken für Details"]}], when: ["!locked_maze"], set: {game: maze}, go-to: detail}
+          - {type: region, id: maze_locked, area: {x: 116, y: 54, width: 52, height: 34}, name: "<gray>%name_maze%", lore: ["<red>Demnächst"], when: [locked_maze], behaviours: [{type: message, trigger: click, text: "<gray>%var:game% ist noch nicht verfügbar."}]}
+          - {type: text, text: "Klicke einen Modus für Details.", x: 8, y: 97, color: "#8B93A1"}
+          - {type: image, image: btn_dark, x: 8, y: 108}
+          - {type: text, text: Prämien, x: 8, y: 112, width: 52, align: center, color: "#FFFFFF"}
+          - {type: region, id: rewards, grid: {col: 0, row: 5, cols: 3}, name: "<gold>Belohnungen", lore: ["<gray>Öffnet eine Demo-Nachricht."], behaviours: [{type: message, trigger: click, text: "<gray>Belohnungen: Verbinde diesen Knopf mit einem beliebigen Verhalten."}]}
+          - {type: image, image: btn_dark, x: 62, y: 108}
+          - {type: text, text: Spawn, x: 62, y: 112, width: 52, align: center, color: "#FFFFFF"}
+          - {type: region, id: spawn, grid: {col: 3, row: 5, cols: 3}, name: "<gold>Spawn", lore: ["<gray>Öffnet eine Demo-Nachricht."], behaviours: [{type: message, trigger: click, text: "<gray>Spawn: Verbinde diesen Knopf mit einem beliebigen Verhalten."}]}
+          - {type: image, image: btn_dark, x: 116, y: 108}
+          - {type: text, text: Hilfe, x: 116, y: 112, width: 52, align: center, color: "#FFFFFF"}
+          - {type: region, id: help, grid: {col: 6, row: 5, cols: 3}, name: "<gold>Hilfe", lore: ["<gray>So funktioniert dieses Menü."], go-to: help}
+        detail:
+          elements:
+          - {type: image, image: bg_plain, x: 0, y: 0}
+          - {type: text, text: "%name_{game}%", x: 12, y: 6, color: "#E9A23B", bold: true}
+          - {type: text, text: "%kind_{game}%", x: 80, y: 6, width: 88, align: right, color: "#8B93A1"}
+          - {type: image, image: banner_arena, x: 12, y: 23, when: ["game=arena"]}
+          - {type: image, image: banner_duel, x: 12, y: 23, when: ["game=duel"]}
+          - {type: image, image: banner_capture, x: 12, y: 23, when: ["game=capture"]}
+          - {type: image, image: banner_parkour, x: 12, y: 23, when: ["game=parkour"]}
+          - {type: image, image: banner_skyfall, x: 12, y: 23, when: ["game=skyfall"]}
+          - {type: image, image: banner_maze, x: 12, y: 23, when: ["game=maze"]}
+          - {type: text, text: "%desc1_{game}%", x: 66, max-width: 102, y: 24, color: "#FFFFFF"}
+          - {type: text, text: "%desc2_{game}%", x: 66, max-width: 102, y: 34, color: "#FFFFFF"}
+          - {type: text, text: "%players_{game}%", x: 66, max-width: 102, y: 44, color: "#8B93A1"}
+          - {type: text, text: "An deine Favoriten angeheftet", x: 14, y: 60, color: "#E9A23B", when: ["pinned_{game}"]}
+          - {type: text, text: "Zuletzt gespielter Modus", x: 14, y: 72, color: "#55E06A", when: ["last_mode={game}"]}
+          - {type: image, image: btn_dark, x: 8, y: 108}
+          - {type: text, text: Zurück, x: 8, y: 112, width: 52, align: center, color: "#FFFFFF"}
+          - {type: region, id: back, grid: {col: 0, row: 5, cols: 3}, name: "<gold>Zurück", lore: ["<gray>Zurück zur Liste."], back: true}
+          - {type: image, image: btn_dark, x: 62, y: 108, when: ["!pinned_{game}"]}
+          - {type: image, image: btn_gold, x: 62, y: 108, when: ["pinned_{game}"]}
+          - {type: text, text: Anheften, x: 62, y: 112, width: 52, align: center, color: "#FFFFFF", when: ["!pinned_{game}"]}
+          - {type: text, text: Angepinnt, x: 62, y: 112, width: 52, align: center, color: "#20242B", when: ["pinned_{game}"]}
+          - {type: region, id: pin, grid: {col: 3, row: 5, cols: 3}, name: "<gold>Anheften", lore: ["<gray>Merke dir diesen Modus als Favorit.", "<dark_gray>Die Auswahl wird pro Spieler gespeichert."], toggle: ["pinned_{game}"]}
+          - {type: image, image: btn_gold, x: 116, y: 108}
+          - {type: text, text: Spielen, x: 116, y: 112, width: 52, align: center, color: "#20242B", bold: true}
+          - {type: region, id: play, grid: {col: 6, row: 5, cols: 3}, name: "<green>%name_{game}% spielen", lore: ["<gray>Setzt diesen Modus als zuletzt", "<gray>gespielt und schließt das Menü."], set: {last_mode: "%game%"}, behaviours: [{type: message, trigger: click, text: "<green>Betrete %var:game%... <gray>(hier ein echtes Verhalten verbinden)"}], close: true}
+        help:
+          elements:
+          - {type: image, image: bg_help, x: 0, y: 0}
+          - {type: text, text: Hilfe, x: 12, y: 6, color: "#E9A23B", bold: true}
+          - {type: text, text: "Klicke eine Karte für Details.", x: 14, max-width: 146, y: 28, color: "#FFFFFF"}
+          - {type: text, text: "Spielen merkt den Modus.", x: 14, max-width: 146, y: 40, color: "#FFFFFF"}
+          - {type: text, text: "Anheften merkt Favoriten.", x: 14, max-width: 146, y: 52, color: "#FFFFFF"}
+          - {type: text, text: "Gesperrte Modi sind noch zu.", x: 14, max-width: 146, y: 64, color: "#8B93A1"}
+          - {type: image, image: btn_dark, x: 8, y: 108}
+          - {type: text, text: Zurück, x: 8, y: 112, width: 52, align: center, color: "#FFFFFF"}
+          - {type: region, id: back, grid: {col: 0, row: 5, cols: 3}, name: "<gold>Zurück", back: true}

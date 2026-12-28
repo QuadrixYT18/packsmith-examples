@@ -1,0 +1,54 @@
+recipes:
+  ruby_sword:
+    type: shaped
+    pattern: [" R ", " R ", " S "]
+    ingredients:
+      R: example:ruby
+      S: minecraft:stick
+    result: example:ruby_sword
+  ruby_from_emerald:
+    type: shapeless
+    ingredients: [minecraft:emerald, minecraft:redstone]
+    result: example:ruby
+    amount: 2
+  ruby_smelting:
+    type: furnace
+    input: minecraft:redstone_ore
+    result: example:ruby
+    experience: 0.7
+    seconds: 8
+  # Custom blocks are items too: they work as results and as ingredients (matched by their content id).
+  ruby_block_from_rubies:
+    type: shaped
+    pattern: ["RRR", "RRR", "RRR"]
+    ingredients:
+      R: example:ruby
+    result: example:ruby_block
+  rubies_from_ruby_block:
+    type: shapeless
+    ingredients: [example:ruby_block]
+    result: example:ruby
+    amount: 9
+  ruby_pillar_from_blocks:
+    type: shaped
+    pattern: ["B", "B"]
+    ingredients:
+      B: example:ruby_block
+    result: example:ruby_pillar
+    amount: 2
+  ruby_chair:
+    type: shaped
+    pattern: ["R  ", "RRR", "P P"]
+    ingredients:
+      R: example:ruby
+      P: minecraft:oak_planks
+    result: example:ruby_chair
+  # Custom recipe -> custom spawner item -> custom entity (see items/items.yml and the Packsmith entities documentation).
+  golem_summoner:
+    type: shaped
+    pattern: [" P ", "IBI", " I "]
+    ingredients:
+      P: minecraft:carved_pumpkin
+      I: minecraft:iron_ingot
+      B: example:ruby_block
+    result: example:golem_summoner

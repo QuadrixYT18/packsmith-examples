@@ -1,0 +1,17 @@
+# A HUD is shown in the action bar. Placeholders: %health% %max_health% %food% %level% %exp% %armor% %air% %x% %y% %z% %world% %ping% %player%
+# plus those registered through the API. Players switch HUDs with /packsmith hud toggle <id>.
+huds:
+  health:
+    interval: 10          # ticks between renders; the result is only sent when it changed
+    default: true
+    layout:
+      - type: bar
+        value: "%health%"
+        max: "%max_health%"
+        segments: 10
+        full: example:heart
+        empty: example:heart_empty
+      - type: space
+        pixels: 4
+      - type: text
+        text: "<red>%health%</red><gray>/%max_health%</gray>"

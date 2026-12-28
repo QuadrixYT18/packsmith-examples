@@ -1,0 +1,7 @@
+# Images for the example plugin api-plugin of the packsmith-examples repository: glyphs for its dialogs and one item.
+name: api-plugin-demo
+namespace: demo
+version: 1.0.0
+priority: 0
+enabled: true
+dependencies: []

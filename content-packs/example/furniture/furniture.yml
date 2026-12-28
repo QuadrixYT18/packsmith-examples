@@ -1,0 +1,14 @@
+# Furniture: an item display of the item model plus an interaction entity as hitbox.
+# The model is authored at full block scale (see assets/example/models/furniture/ruby_chair.json).
+furniture:
+  ruby_chair:
+    scale: 1.0
+    offset: [0, 0, 0]
+    hitbox:
+      width: 0.9
+      height: 1.3
+    rotation-step: 90
+    # One seat; right-click sits (sneak to skip). Add more entries for benches.
+    seats: [{offset: [0, 0.35, 0]}]
+    item:
+      name: "<red>Ruby Chair"

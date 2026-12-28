@@ -1,0 +1,7 @@
+# Content pack manifest.
+name: example
+namespace: example
+version: 1.0.0
+priority: 0
+enabled: true
+dependencies: []

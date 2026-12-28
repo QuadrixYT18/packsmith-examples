@@ -1,0 +1,7 @@
+# Two graphical menus built with the GUI engine (see the Packsmith GUI engine documentation).
+name: gui-menus
+namespace: menus
+version: 1.0.0
+priority: 0
+enabled: true
+dependencies: []

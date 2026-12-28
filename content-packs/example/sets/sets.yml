@@ -1,0 +1,13 @@
+# Set bonuses apply while enough pieces are worn. Pieces need an `equippable` section and the permission
+# packsmith.item.<namespace>.<id>.use. Attributes are temporary modifiers; effects are renewed while the bonus holds.
+sets:
+  ruby:
+    name: "<red>Ruby Armor"
+    pieces: [ruby_helmet, ruby_chestplate]
+    bonuses:
+      - pieces: 2
+        message: "<red>The ruby armor hums with power."
+        attributes:
+          max_health: {amount: 4.0, operation: add_number}
+        effects:
+          - {effect: resistance, amplifier: 0}

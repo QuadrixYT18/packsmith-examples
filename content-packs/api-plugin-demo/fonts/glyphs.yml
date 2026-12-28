@@ -1,0 +1,16 @@
+# Glyphs are pictures that can be used inside any text component (chat, dialogs, books ...).
+# A glyph is drawn `height` pixels tall; its top lies at `7 - ascent` relative to the top of the text line.
+# The plugin asks Packsmith for them by id: PacksmithAPI.get().fonts().component(ContentId("demo", "banner_lobby")).
+glyphs:
+  # 216 x 36 wide banner. ascent 7 puts its top edge on the line top, so it covers exactly four 9 px lines.
+  banner_lobby: {texture: font/banner_lobby.png, ascent: 7, height: 36}
+  # 32 x 32 mascot, also used as the texture of the item demo:allay_helper.
+  icon_allay: {texture: font/icon_allay.png, ascent: 7, height: 32}
+  # 16 x 16 icons: ascent 10 centres them on a line of a 20 px high dialog button.
+  icon_gear: {texture: font/icon_gear.png, ascent: 10, height: 16}
+  icon_sun: {texture: font/icon_sun.png, ascent: 10, height: 16}
+  icon_people: {texture: font/icon_people.png, ascent: 10, height: 16}
+  icon_bell: {texture: font/icon_bell.png, ascent: 10, height: 16}
+  icon_wings: {texture: font/icon_wings.png, ascent: 10, height: 16}
+  icon_eye: {texture: font/icon_eye.png, ascent: 10, height: 16}
+  icon_globe: {texture: font/icon_globe.png, ascent: 10, height: 16}

@@ -1,0 +1,17 @@
+name: PacksmithApiExample
+main: de.quadrix.packsmith.example.ApiExamplePlugin
+version: "0.1.0"
+api-version: "26.3"
+# Packsmith must load first; depending on it also lets this plugin see its classes (the API and the Kotlin runtime).
+depend: [Packsmith]
+folia-supported: true
+description: Example plugin that creates a menu and native dialogs through the Packsmith API. Not for production.
+commands:
+  apiexample:
+    description: Opens the example menu and dialogs of the Packsmith API example plugin
+    usage: /apiexample <menu|welcome|settings|selftest>
+    permission: packsmith.example.use
+permissions:
+  packsmith.example.use:
+    description: Use /apiexample
+    default: true
