@@ -43,3 +43,7 @@ On a real Paper 26.3 server (build 278), offline, without a Minecraft client: th
 prints `apiexample selftest OK: menu registered=true, glyphs found=9/9`.
 
 **Not checked:** how anything looks on a real client (models, animations, fonts, menus, dialogs), clicks in menus and dialogs, and other server versions.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
